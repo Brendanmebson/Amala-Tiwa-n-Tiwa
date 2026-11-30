@@ -11,13 +11,13 @@ import { demoPricesKobo } from './demo-prices'
  */
 
 export const categories: readonly Category[] = [
-  { slug: 'combos', name: 'Combos & Packs', blurb: 'One tap, full plate.' },
-  { slug: 'swallow', name: 'Swallow', blurb: 'Soft, hot, wrapped fresh.' },
+  { slug: 'rice-mains', name: 'Continental Dishes', blurb: 'Rice, mains and sides.' },
+  { slug: 'proteins', name: 'Protein', blurb: 'Priced per portion.' },
+  { slug: 'swallow', name: 'Swallows', blurb: 'Soft, hot, wrapped fresh.' },
   { slug: 'soups', name: 'Soups', blurb: 'Pick one, or mix am.' },
-  { slug: 'proteins', name: 'Proteins', blurb: 'Priced per piece.' },
-  { slug: 'rice-mains', name: 'Rice & Mains', blurb: 'For when amala no be the mood.' },
-  { slug: 'sides', name: 'Sides & Extras', blurb: 'Small things wey matter.' },
   { slug: 'drinks', name: 'Drinks', blurb: 'Cold, straight from the fridge.' },
+  { slug: 'combos', name: 'Combos & Packs', blurb: 'One tap, full plate.' },
+  { slug: 'sides', name: 'Sides & Extras', blurb: 'Small things wey matter.' },
 ]
 
 type OptionSeed = { id: string; name: string; priceRef?: string }
@@ -128,39 +128,46 @@ const itemSeeds: readonly ItemSeed[] = [
   { id: 'combo-ofada', category: 'combos', name: 'Ofada rice + Ofada sauce', description: 'Local rice on leaf with bold, peppery ofada sauce and a boiled egg. Pick your protein.', tags: ['signature', 'spicy'], image: ofada, modifierGroupIds: ['combo-protein', 'extra-protein'] },
   { id: 'family-pack', category: 'combos', name: 'Family Pack', description: 'Swallow, two soups and protein for four. Confirm with the branch before ordering.', tags: ['new'], active: false },
 
-  // Swallow (menu board)
-  { id: 'amala', category: 'swallow', name: 'Àmàlà', localName: 'Amala dudu', description: 'Soft black amala from yam flour, wrapped fresh.', unit: 'per wrap', image: real('amala-pepper-stew', 'A wrap of black amala in pepper stew with shaki and assorted'), tags: ['signature', 'veg'] },
+  // Swallows (official menu board)
+  { id: 'amala', category: 'swallow', name: 'Amala', localName: 'Amala dudu', description: 'Soft black amala from yam flour, wrapped fresh.', unit: 'per wrap', image: real('amala-pepper-stew', 'A wrap of black amala in pepper stew with shaki and assorted'), tags: ['signature', 'veg'] },
   { id: 'eba', category: 'swallow', name: 'Eba', description: 'Garri swallow, firm and hot.', unit: 'per wrap', tags: ['veg'] },
   { id: 'pounded-yam', category: 'swallow', name: 'Pounded yam', localName: 'Iyán', description: 'Smooth pounded yam.', unit: 'per wrap', image: serving('pounded-yam-and-egusi-soup', 'Pounded yam with vegetable soup'), tags: ['veg'] },
   { id: 'semovita', category: 'swallow', name: 'Semovita', description: 'Light semolina swallow.', unit: 'per wrap', image: serving('amala-with-ewedu', 'A wrap of light swallow with a bowl of soup'), tags: ['veg'] },
   { id: 'fufu', category: 'swallow', name: 'Fufu', description: 'Fermented cassava swallow.', unit: 'per wrap', tags: ['veg'] },
 
-  // Soups
+  // Soups (official menu board)
   { id: 'abula', category: 'soups', name: 'Abula', localName: 'Gbègìrì + Ewédú', description: 'Gbegiri and ewedu together, with a spoon of stew on top.', image: real('amala-gbegiri-assorted', 'Gbegiri and stew in a bowl with assorted meat'), tags: ['signature'], modifierGroupIds: ['add-swallow', 'extra-protein'] },
   { id: 'gbegiri', category: 'soups', name: 'Gbègìrì', description: 'Smooth bean soup, plenty of it.', image: real('gbegiri-assorted-close', 'Gbegiri with stew and pieces of assorted meat'), tags: ['veg'], modifierGroupIds: ['add-swallow', 'extra-protein'] },
   { id: 'ewedu', category: 'soups', name: 'Ewédú', description: 'Jute leaf soup, drawy and fresh.', image: serving('amala-with-ewedu', 'A bowl of soup beside a wrap of swallow'), tags: ['veg'], modifierGroupIds: ['add-swallow', 'extra-protein'] },
-  { id: 'efo-riro', category: 'soups', name: 'Ẹ̀fọ́ rírò', description: 'Rich vegetable soup cooked with pepper and palm oil.', image: serving('efo-riro-with-fried-mackerel-fishes-and-roasted-cowskin', 'Efo riro with fried fish and ponmo'), tags: [], modifierGroupIds: ['add-swallow', 'extra-protein'] },
+  { id: 'efo-riro', category: 'soups', name: 'Eforiro', description: 'Rich vegetable soup cooked with pepper and palm oil.', image: serving('efo-riro-with-fried-mackerel-fishes-and-roasted-cowskin', 'Eforiro with fried fish and ponmo'), tags: [], modifierGroupIds: ['add-swallow', 'extra-protein'] },
   { id: 'egusi', category: 'soups', name: 'Ẹ̀gúsí', description: 'Melon seed soup with leaves.', image: serving('pounded-yam-and-egusi-soup', 'Egusi with pounded yam'), tags: [], modifierGroupIds: ['add-swallow', 'extra-protein'] },
   { id: 'okro', category: 'soups', name: 'Okro', description: 'Fresh okro soup.', image: serving('amala-with-okra-soup-and-fish', 'Amala with okro soup and fish'), tags: [], modifierGroupIds: ['add-swallow', 'extra-protein'] },
   { id: 'goat-pepper-soup', category: 'soups', name: 'Goat meat pepper soup', description: 'Hot, peppery broth with goat meat.', tags: ['spicy'] },
+  { id: 'afang-soup', category: 'soups', name: 'Afang Soup', description: 'Calabar vegetable soup.', tags: [] },
+  { id: 'atama-soup', category: 'soups', name: 'Atama Soup', description: 'Palm nut soup from the Calabar kitchen.', tags: [] },
+  { id: 'bitter-leaf-soup', category: 'soups', name: 'Bitter Leaf Soup', description: 'Traditional bitter leaf soup.', tags: [] },
+  { id: 'ogbono-soup', category: 'soups', name: 'Ogbono Soup', description: 'Draw soup made with ground ogbono.', tags: [] },
+  { id: 'oha-soup', category: 'soups', name: 'Oha Soup', description: 'Traditional oha leaf soup.', tags: [] },
+  { id: 'white-soup', category: 'soups', name: 'White Soup', description: 'Traditional pepper soup-style white soup.', tags: ['spicy'] },
   { id: 'fish-stew', category: 'soups', name: 'Fish stew', description: 'Tomato and pepper stew with fish.', tags: [], active: false },
-  { id: 'afang', category: 'soups', name: 'Afang', description: 'Calabar special. Confirm availability.', tags: [], active: false },
   { id: 'edikang-ikong', category: 'soups', name: 'Edikang Ikong', description: 'Calabar special. Confirm availability.', tags: [], active: false },
 
   // Proteins (menu board)
-  { id: 'ogunfe', category: 'proteins', name: 'Ògúnfẹ̀', localName: 'Goat meat pepper stew', description: 'Our famous goat meat in pepper stew. Lick-your-mouth level.', unit: 'per piece', image: serving('goat-meat-asun', 'Goat meat cooked in pepper with onions'), tags: ['signature', 'spicy'] },
+  { id: 'ogunfe', category: 'proteins', name: 'Ogufe', localName: 'Goat meat pepper stew', description: 'Our famous goat meat in pepper stew. Lick-your-mouth level.', unit: 'per piece', image: serving('goat-meat-asun', 'Goat meat cooked in pepper with onions'), tags: ['signature', 'spicy'] },
   { id: 'assorted', category: 'proteins', name: 'Assorted', localName: 'Shaki, ponmo, roundabout', description: 'Mixed offal pieces in stew.', unit: 'per piece', image: real('assorted-in-stew', 'A bowl of assorted meat in pepper stew'), tags: [] },
   { id: 'small-beef', category: 'proteins', name: 'Small beef', description: 'Beef in stew.', unit: 'per piece', image: real('beef-in-stew', 'Pieces of beef in pepper stew'), tags: [] },
   { id: 'big-beef', category: 'proteins', name: 'Big beef', description: 'A bigger cut of beef in stew.', unit: 'per piece', image: real('assorted-pot', 'A pot of beef and assorted meat in stew at the counter'), tags: [] },
   { id: 'peppered-goat', category: 'proteins', name: 'Peppered goat meat', description: 'Goat meat tossed in pepper sauce.', unit: 'per portion', image: serving('fried-goat-meat', 'Fried goat meat pieces'), tags: ['spicy'] },
-  { id: 'chicken', category: 'proteins', name: 'Chicken', description: 'Fried chicken in stew.', unit: 'per piece', tags: [] },
-  { id: 'turkey', category: 'proteins', name: 'Turkey', description: 'Turkey in pepper sauce.', unit: 'per piece', tags: ['spicy'] },
+  { id: 'chicken', category: 'proteins', name: 'Peppered Chicken', description: 'Fried chicken in pepper sauce.', unit: 'per piece', tags: ['spicy'] },
+  { id: 'turkey', category: 'proteins', name: 'Peppered Turkey', description: 'Turkey in pepper sauce.', unit: 'per piece', tags: ['spicy'] },
   { id: 'small-turkey', category: 'proteins', name: 'Small turkey', description: 'A smaller turkey piece.', unit: 'per piece', tags: [] },
-  { id: 'croaker', category: 'proteins', name: 'Croaker', description: 'Fried croaker fish.', unit: 'per fish', tags: [] },
-  { id: 'tilapia', category: 'proteins', name: 'Tilapia', description: 'Fried tilapia fish.', unit: 'per fish', tags: [] },
+  { id: 'croaker', category: 'proteins', name: 'Croaker Fish', description: 'Fried croaker fish.', unit: 'per fish', tags: [] },
+  { id: 'tilapia', category: 'proteins', name: 'Tilapia Fish', description: 'Fried tilapia fish.', unit: 'per fish', tags: [] },
   { id: 'titus', category: 'proteins', name: 'Titus fish', description: 'Mackerel in stew.', unit: 'per piece', tags: [] },
   { id: 'panla', category: 'proteins', name: 'Panla', description: 'Stockfish in stew.', unit: 'per piece', tags: [] },
+  { id: 'peppered-panla', category: 'proteins', name: 'Peppered Panla Fish', description: 'Panla fish tossed in pepper sauce.', unit: 'per piece', tags: ['spicy'] },
   { id: 'egg', category: 'proteins', name: 'Egg', description: 'Boiled egg in stew.', unit: 'each', tags: ['veg'] },
+  { id: 'boiled-egg', category: 'proteins', name: 'Boiled Egg', description: 'Boiled egg.', unit: 'each', tags: ['veg'] },
 
   // Rice & Mains (menu board)
   { id: 'ofada-rice', category: 'rice-mains', name: 'Ofada rice', description: 'Local rice served on leaf. Ofada sauce sold separately.', tags: [], image: ofada, modifierGroupIds: ['rice-extras'] },
@@ -169,10 +176,13 @@ const itemSeeds: readonly ItemSeed[] = [
   { id: 'white-rice', category: 'rice-mains', name: 'White rice', description: 'Served with stew.', image: serving('ofada-rice-and-stew-on-leaf', 'White rice with red pepper stew on a leaf'), tags: [], modifierGroupIds: ['rice-extras'] },
   { id: 'rice-and-beans', category: 'rice-mains', name: 'White rice & beans', description: 'Rice and beans with stew.', tags: [], modifierGroupIds: ['rice-extras'] },
   { id: 'village-rice', category: 'rice-mains', name: 'Village rice', description: 'Native-style rice cooked in palm oil.', image: serving('unpolished-local-rice-and-stew-nigerian-cuisine', 'Local rice with stew on a leaf'), tags: [], modifierGroupIds: ['rice-extras'] },
-  { id: 'spaghetti', category: 'rice-mains', name: 'Spaghetti', description: 'Jollof-style spaghetti.', tags: [], modifierGroupIds: ['rice-extras'] },
+  { id: 'jollof-spaghetti', category: 'rice-mains', name: 'Jollof Spaghetti', description: 'Spaghetti cooked in pepper stew.', tags: [], modifierGroupIds: ['rice-extras'] },
   { id: 'beans-porridge', category: 'rice-mains', name: 'Beans porridge', description: 'Soft beans cooked in palm oil and pepper.', tags: ['veg'], modifierGroupIds: ['rice-extras'] },
   { id: 'yam-porridge', category: 'rice-mains', name: 'Yam porridge', localName: 'Àsáró', description: 'Yam cooked soft in pepper and palm oil, with ugwu.', tags: ['veg'], image: yam, modifierGroupIds: ['rice-extras'] },
   { id: 'yam-egg-sauce', category: 'rice-mains', name: 'Yam and egg sauce', description: 'Boiled yam with scrambled egg sauce.', tags: ['veg'] },
+  { id: 'ofada-sauce-main', category: 'rice-mains', name: 'Ofada Sauce', description: 'Peppery ofada sauce.', tags: ['spicy'] },
+  { id: 'moin-moin-main', category: 'rice-mains', name: 'Moi-moi', description: 'Steamed bean pudding.', tags: ['veg'] },
+  { id: 'ewa-aganyin', category: 'rice-mains', name: 'Ewa Aganyin', description: 'Beans served with rich pepper sauce.', tags: ['spicy'] },
 
   // Sides & Extras
   { id: 'ofada-sauce', category: 'sides', name: 'Ofada sauce', localName: 'Ayamase', description: 'Peppery green-pepper sauce with assorted.', image: serving('ofada-rice-and-sauce-complimented-with-moimoi-egg-plantain-a', 'Ofada sauce with rice, moi-moi and egg'), tags: ['spicy'] },
@@ -180,11 +190,17 @@ const itemSeeds: readonly ItemSeed[] = [
   { id: 'dodo', category: 'sides', name: 'Dodo', localName: 'Fried plantain', description: 'Sweet ripe plantain, fried.', image: serving('dodo-fried', 'Slices of fried ripe plantain'), tags: ['veg'] },
   { id: 'takeaway-pack', category: 'sides', name: 'Takeaway pack', description: 'Extra pack for sharing.', tags: [] },
 
-  // Drinks (seen on receipts and opening day)
-  { id: 'bigi-water', category: 'drinks', name: 'Bigi water', description: 'Bottled water.', unit: 'per bottle', tags: [] },
-  { id: 'coca-cola', category: 'drinks', name: 'Coca-Cola', description: 'Cold bottle.', unit: 'per bottle', tags: [] },
-  { id: 'fanta', category: 'drinks', name: 'Fanta', description: 'Cold bottle.', unit: 'per bottle', tags: [] },
-  { id: 'pepsi', category: 'drinks', name: 'Pepsi', description: 'Cold bottle.', unit: 'per bottle', tags: [] },
+  // Drinks (official menu board)
+  { id: 'parfait', category: 'drinks', name: 'Parfait', description: 'Cold parfait.', unit: 'per portion', tags: [] },
+  { id: 'zobo', category: 'drinks', name: 'Zobo', description: 'Chilled hibiscus drink.', unit: 'per bottle', tags: [] },
+  { id: 'soda', category: 'drinks', name: 'Soda', description: 'Chilled soda.', unit: 'per bottle', tags: [] },
+  { id: 'yoghurt', category: 'drinks', name: 'Yoghurt', description: 'Chilled yoghurt.', unit: 'per bottle', tags: [] },
+  { id: 'tigernut', category: 'drinks', name: 'Tigernut', description: 'Chilled tigernut drink.', unit: 'per bottle', tags: [] },
+  { id: 'ice-cream', category: 'drinks', name: 'Ice Cream', description: 'Cold ice cream.', unit: 'per portion', tags: [] },
+  { id: 'bigi-water', category: 'drinks', name: 'Bigi water', description: 'Bottled water.', unit: 'per bottle', tags: [], active: false },
+  { id: 'coca-cola', category: 'drinks', name: 'Coca-Cola', description: 'Cold bottle.', unit: 'per bottle', tags: [], active: false },
+  { id: 'fanta', category: 'drinks', name: 'Fanta', description: 'Cold bottle.', unit: 'per bottle', tags: [], active: false },
+  { id: 'pepsi', category: 'drinks', name: 'Pepsi', description: 'Cold bottle.', unit: 'per bottle', tags: [], active: false },
 ]
 
 const priceMode = process.env.NEXT_PUBLIC_PRICE_MODE === 'demo' ? 'demo' : 'production'

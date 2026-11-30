@@ -7,10 +7,11 @@ import { stagger } from '@/lib/stagger'
 
 /* Lifted from the printed board in the Ikorodu store (promo video, 0:18). */
 const BOARD = [
-  { title: 'Swallows', image: '/images/dishes/real/amala-pepper-stew.jpg', items: ['Amala black', 'Eba', 'Pounded yam', 'Semovita', 'Fufu'], anchor: 'swallow' },
-  { title: 'Soups', image: '/images/dishes/real/amala-gbegiri-assorted.jpg', items: ['Gbegiri', 'Ewedu', 'Efo riro', 'Egusi', 'Okro', 'Goat meat pepper soup'], anchor: 'soups' },
-  { title: 'Protein', image: '/images/dishes/real/assorted-in-stew.jpg', items: ['Ogunfe', 'Assorted', 'Small beef', 'Big beef', 'Peppered goat meat', 'Chicken', 'Turkey', 'Croaker', 'Tilapia', 'Titus', 'Panla', 'Egg'], anchor: 'proteins' },
-  { title: 'Continental', image: '/images/dishes/jollof-plantain-turkey.jpg', items: ['Ofada rice & sauce', 'Jollof rice', 'Fried rice', 'White rice & beans', 'Village rice', 'Spaghetti', 'Beans porridge', 'Yam porridge', 'Yam & egg sauce', 'Moi-moi'], anchor: 'rice-mains' },
+  { title: 'Continental Dishes', image: '/images/dishes/jollof-plantain-turkey.jpg', items: ['Fried Rice', 'Jollof Rice', 'Jollof Spaghetti', 'Village Rice', 'White Rice', 'White Rice And Beans', 'Ofada Rice', 'Beans Porridge', 'Yam Porridge', 'Yam And Egg Sauce', 'Ofada Sauce', 'Moi-moi', 'Ewa Aganyin'], anchor: 'rice-mains' },
+  { title: 'Protein', image: '/images/dishes/real/assorted-in-stew.jpg', items: ['Ogufe', 'Peppered Goat Meat', 'Peppered Turkey', 'Peppered Chicken', 'Peppered Panla Fish', 'Croaker Fish', 'Tilapia Fish', 'Titus Fish', 'Big Beef', 'Small Beef', 'Assorted', 'Boiled Egg'], anchor: 'proteins' },
+  { title: 'Swallows', image: '/images/dishes/real/amala-pepper-stew.jpg', items: ['Amala', 'Eba', 'Pounded Yam', 'Semovita', 'Fufu'], anchor: 'swallow' },
+  { title: 'Soups', image: '/images/dishes/real/amala-gbegiri-assorted.jpg', items: ['Afang Soup', 'Atama Soup', 'Bitter Leaf Soup', 'Ogbono Soup', 'Oha Soup', 'White Soup', 'Eforiro', 'Egusi', 'Okro', 'Goat Meat Pepper Soup'], anchor: 'soups' },
+  { title: 'Drinks', image: '/images/dishes/real/fried-rice-tray.jpg', items: ['Parfait', 'Zobo', 'Soda', 'Yoghurt', 'Tigernut', 'Ice Cream'], anchor: 'drinks' },
 ] as const
 
 /** "OUR FOOD MENU": the in-store board, rebuilt as the Home menu teaser. */
@@ -26,7 +27,7 @@ export const MenuBoard: FC = () => (
           Order from the menu <ArrowIcon className="size-5" />
         </ButtonLink>
       </div>
-      <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {BOARD.map((panel, index) => (
           <Link
             key={panel.title}
