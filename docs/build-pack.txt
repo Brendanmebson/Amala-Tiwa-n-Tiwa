@@ -1,0 +1,530 @@
+Àmàlà Tiwa n Tiwa — Website Build Pack
+Nov 24, 2026 · @Kamsiyochukwu Brendan Mebuge
+1. Master build prompt
+Paste this into Claude Code, Lovable, v0, Bolt or Cursor to generate the full site, including on-site ordering with a full menu, cart, checkout and payment. It packs in the brand, design and technical rules from the sections below. Swap the placeholder prices, hours and logo before launch.
+Build a production-ready, mobile-first restaurant website with full online ordering for "Àmàlà Tiwa n Tiwa", a Lagos amala restaurant brand owned by Grocery Bazaar Ltd (GB). Outlets run inside GB supermarkets across Lagos (Akesan/Ewedogbon, Agbara, Egbeda, Ajah, Ikorodu).  GOAL Customers browse the full menu by category, add items to a cart, choose a branch, pick delivery or pickup, pay online (or choose pay-on-delivery), and get an order number they can track. WhatsApp ordering stays as a backup option on every page.  STACK - Next.js 14+ (App Router, TypeScript), Tailwind CSS, next/font, next/image. Deploy to Vercel. - Supabase: Postgres database, Auth (staff/admin login only; customers check out as guests with phone number), Row Level Security, Realtime for live order updates, Storage for dish photos. - Paystack for payments (card, bank transfer, USSD). Use Paystack Inline/Popup on the client and VERIFY every payment on the server with a Paystack webhook (HMAC SHA512 signature check) before marking an order paid. Never trust the client-side amount: recalculate totals on the server from the database. - Zod for validation, React Hook Form for forms, Zustand for the cart (persisted to localStorage with try/catch). - Notifications: send the order summary to the branch WhatsApp/email and an SMS or WhatsApp confirmation to the customer (Termii or Twilio, behind an env flag).  BRAND - Name: always "Àmàlà Tiwa n Tiwa" with tone marks on Àmàlà. Never "Amala Tiwa Tiwa". - Signature line: "Korrect Amala and Ogunfe". Secondary: "Delicious meal, everyday." - Voice: loud, warm Lagos Pidgin and Yoruba flavour in headlines; plain English for prices, addresses, hours, checkout and errors. - Colours (CSS variables): --amala-brown #4A2C1D (primary), --pepper-red #C8331F (CTA), --gbegiri-gold #E3A72F (highlight/prices), --ewedu-green #3F6B2A (support/veg/success), --elubo-cream #FBF3E4 (background), --charcoal #1E1A17 (text), white #FFFFFF. - Fonts: Bricolage Grotesque (700/800) headings, DM Sans (400/500/700) body, Fraunces italic for Yoruba accent phrases. All must render à, è, ẹ, ọ, ṣ correctly. - Style: food-first photography on cream backgrounds, chunky rounded cards (radius 20px), bold type, adire-inspired pattern strip as section dividers. No fine-dining look.  PUBLIC PAGES 1. Home (/): hero ("Korrect Amala. Korrect Ogunfe."), buttons "Order Now" (to /menu) and "Find a branch"; signature plates; how ordering works (Pick, Pay, Chop); branch preview; reviews (lazy TikTok embeds + quote cards); about teaser; CTA band. 2. Menu (/menu): THE MAIN ORDERING PAGE.    - Branch selector at the top (menu and availability can differ per branch; remember choice).    - Sticky, horizontally scrollable category tabs that scroll-spy: Combos & Packs, Swallow, Soups, Proteins, Rice & Mains, Sides & Extras, Drinks.    - Search bar and filter chips (Signature, Spicy, Veg).    - Item cards: photo, name, local name, short description, price (₦ with commas), tags, "Add" button; sold-out state greyed with "Finished for today".    - Item detail sheet (bottom sheet on mobile, modal on desktop) with required and optional modifiers, e.g. choose swallow size (small/big wrap), choose soup (gbegiri+ewedu, efo riro, egusi), add proteins (ogunfe, assorted, fish, ponmo, egg) each with extra price, quantity stepper, special note.    - Floating cart bar on mobile showing item count and subtotal; cart drawer on desktop. 3. Cart (/cart): line items with modifiers, edit/remove, quantity, subtotal, packaging fee, delivery fee (calculated by zone), total. 4. Checkout (/checkout): guest details (name, phone required, email optional); delivery or pickup; delivery address + delivery zone dropdown per branch; pickup time (ASAP or scheduled slot within branch hours); payment method (Pay online with Paystack, or Pay on delivery/pickup if the branch allows it); order summary; "Place order". Block checkout when the branch is closed and show next opening time. 5. Order confirmation & tracking (/order/[orderNumber]): order number, items, total, payment status, and a live status timeline via Supabase Realtime: Received, Confirmed, Preparing, Ready / Out for delivery, Completed (or Cancelled). Buttons: "Chat with branch on WhatsApp", "Order again". 6. Branches (/branches and /branches/[slug]): address, landmark, hours with "Open now" badge, map, directions, "Order from this branch". 7. Party & Bulk Orders (/bulk-orders): enquiry form saved to the database + WhatsApp notification. Hidden until confirmed by client. 8. About (/about), Contact & FAQ (/contact), Terms, Privacy and Refund policy pages.  ADMIN DASHBOARD (/admin, staff login, role-based: admin, branch_manager) - Live orders board per branch (new order sound + badge), change order status, mark paid for pay-on-delivery, cancel with reason, print/receipt view. - Menu manager: categories (reorder), items (create/edit, photo upload, price, tags, description), modifier groups and options, per-branch availability and "sold out today" toggle. - Branch manager: hours, delivery zones with fees, minimum order, accept online orders on/off, pay-on-delivery on/off. - Simple reports: orders and revenue per day per branch, top items.  DATA MODEL (Supabase tables) branches, delivery_zones, categories, menu_items, modifier_groups, modifier_options, item_modifier_groups, branch_item_availability, orders, order_items, order_item_modifiers, payments, order_status_events, bulk_enquiries, staff_profiles. Prices stored as integers in kobo. Order numbers human-friendly, e.g. ATT-2411-0042.  SERVER LOGIC - POST /api/orders: validate with Zod, re-price everything from the DB, check branch open and items available, create order (status pending_payment or received), return order number + Paystack reference. - POST /api/paystack/webhook: verify signature, confirm amount and reference, mark payment success, set order to received, notify branch. - Idempotency on order creation and webhook handling.  COMPONENTS Header, MobileBottomBar (Menu, Cart, Orders, Branches), Footer, Button, BranchSelector, CategoryTabs, MenuItemCard, ItemDetailSheet, ModifierGroup, QuantityStepper, CartDrawer, FloatingCartBar, CheckoutForm, OrderStatusTimeline, BranchCard, ReviewCard, TikTokEmbed (facade), SectionDivider, FloatingWhatsApp, Toast, EmptyState, Skeletons.  QUALITY BARS - Lighthouse mobile 90+ performance, 100 accessibility, 100 SEO on public pages. - Fast on low-end Android over 3G: AVIF/WebP images, lazy-load below fold, menu page usable within 3s. - WCAG AA contrast; tap targets 44px+; visible focus rings; prefers-reduced-motion respected. - SEO: per-page metadata, Open Graph images, JSON-LD Restaurant + Menu + LocalBusiness per branch, sitemap.xml, robots.txt. - Analytics events: view_menu, add_to_cart, begin_checkout, purchase, whatsapp_click. - Security: RLS on every table; customers can only read their own order by order number + phone; service role key only on the server; env vars for Paystack secret.  SEED DATA Seed categories and items from the menu categories table in this build pack (section 4). Where a price is unknown, seed it as 0 and render "Price coming soon" with Add disabled.
+2. Business dossier
+Àmàlà Tiwa n Tiwa is a Lagos amala brand launched in May 2024 by the supermarket chain Grocery Bazaar Ltd (GB). It runs counters inside GB stores. Its online footprint is small, so items marked "Confirm" must be checked with the client before launch.
+Identity
+Item
+Detail
+Status
+Trading name
+Àmàlà tiwa n tiwa (also written Amala Tiwa n Tiwa). Hashtag #amalatiwantiwa
+Confirmed
+Parent company
+Grocery Bazaar Ltd (GB), KM 13 LASU-Isheri Expressway, Akesan, Alimosho, Lagos. No-frills self-service supermarket chain, about 1,000 SKUs, 201–500 staff
+Confirmed
+Founder (GB)
+Sam (Samuel) Ejeh. GB started in Akesan around 2009–2010
+Confirmed for GB
+Brand owner
+No separate founder named; owned by GB
+Inferred
+People
+Alim Balogun, Digital Marketing Manager (since 2024). Femi Bello, GB COO
+Secondary sources
+Launched
+2024. Agbara opened 3 May 2024; Akesan/Ewedogbon opened 31 May 2024
+Confirmed
+CAC / legal name
+No separate registration found; likely trades under Grocery Bazaar Ltd
+Confirm
+Name meaning
+"Tiwa n tiwa" is Yoruba for "ours is ours", a proud "our own" phrase
+Interpretation
+Lines in use
+"Your one stop destination for korrect Amala and Ogunfe"; "DELICIOUS MEAL EVERYDAY"; "our chop chop brand"; "every meal tells a story of good food, taste, culture"
+Confirmed
+Contact
+Channel
+Detail
+Status
+WhatsApp orders
++234 916 044 4329 (wa.me/2349160444329)
+Confirmed
+Facebook
+facebook.com/amalatiwantiwaofficial, about 1,130 followers
+Confirmed
+Instagram
+@amalatiwantiwaofficial, about 267 followers, 88 posts
+Confirmed
+TikTok
+@amalatiwantiwaofficial
+Confirmed
+Website / email
+None found
+Confirm
+Possible extra line
++234 916 169 0858 (on the "Abeke Alamala" Chowdeck listing)
+Unconfirmed
+GB parent
++234 819 152 7477, +234 819 152 7227, +234 819 152 5161; info@grocerybazaarltd.com
+GB only, not the amala brand
+Branches
+Outlet
+Address / landmark
+Notes
+Akesan / Ewedogbon
+Inside GB, KM 13 LASU-Isheri Expressway, Ewedogbon Bus Stop, by Akesan
+Opened 31 May 2024; GB head office site
+Agbara
+Inside GB, KM 33 Badagry Expressway, De-Sholly Bus Stop, Odofa, Agbara
+Opened 3 May 2024
+Egbeda
+GB store, Orelope, Egbeda
+Street number not published
+Ajah
+15 Addo Road, Lezina Event Centre, Ajah
+GB-hosted counter
+Ikorodu
+Sagamu Road, just after Elepe, before Ginti bus stop
+From a creator review; confirm
+Opening hours are not published. Host GB stores suggest roughly Mon–Sat 08:30–20:30 and Sun 09:30–20:30 (Akesan); Ajah lists 9am–9pm Mon–Sat. Google ratings could not be retrieved. Confirm all of this per outlet.
+Services
+	•	Dine-in and takeaway at GB-hosted counters (confirmed by creator visits).
+	•	Delivery: "Delivery Available" in the Instagram bio; orders through WhatsApp. No Glovo or Heyfood listing found.
+	•	Catering, party and bulk orders, franchising: not advertised. Offer bulk orders as a new website feature.
+	•	Promotions seen: opening-day free Coca-Cola, countdown posts, festive greetings (Eid-el-Kabir).
+Menu (dishes confirmed, prices not)
+	•	Swallow: Amala (core product)
+	•	Soups: Gbegiri, Ewedu, Efo riro, Egusi, Fish stew, Calabar delicacies (Afang / Edikang Ikong, not itemised)
+	•	Protein: Ogunfe (signature goat-meat pepper stew), assorted meats
+	•	Rice and more: Ofada rice with sauce, Jollof rice, Fried rice, Yam porridge
+	•	Drinks: soft drinks (Coca-Cola); no list published
+No official price list exists online. Market benchmarks only, from the possibly related "Abeke Alamala" listing (now marked closed): Amala Combo ₦2,500, Efo riro Combo ₦2,000, White Rice & Stew ₦3,500, Egusi Soup & Swallow ₦1,500, Egusi ₦700, Assorted ₦400. A widely shared TikTok price list (Amala ₦600, Ogunfe ₦1,500) belongs to a different Ikorodu vendor and should not be used.
+Reputation
+	•	Coverage is thin: no TripAdvisor, Nairaland or press. Mostly Ikorodu micro-creators on TikTok (about 200–270 likes per video).
+	•	Praise: one creator scored it 8/10, called the Ofada "the real winner" and liked the range beyond amala. Another said "I didn't regret it!"
+	•	Criticism: the same review hints the amala was weaker than the Ofada. The possibly related Abeke Alamala Chowdeck listing averages about 2.8–2.9/5.
+	•	No celebrity or press mentions found.
+Do not confuse with
+	•	Tiwa 'N' Tiwa African Restaurant, London (Peckham and Plumstead). A separate UK business.
+	•	Tiwantiwa African Kitchen (@tiwantiwa_africankitchen), a small unrelated caterer.
+	•	Abeke Alamala, Ikeja: Chowdeck URL still says "amala-tiwa-n-tiwa-ikorodu" and uses the same tagline. Link unconfirmed.
+	•	Amala Ibadan: a different amala brand also co-located in GB stores (Ota, Ipaja, Ejigbo, Meiran). Don't mix its assets in.
+3. Brand guide
+The confirmed parts of the brand are its name, voice and taglines. The colours and fonts below are proposals built from the food itself. A professional identity exists (Behance: "AMALA TIWA N TIWA FULL BRANDING"), so if the client's real logo colours differ, swap them into the Primary and CTA roles and keep the structure.
+Name rules
+	•	Full name: Àmàlà Tiwa n Tiwa. Keep the tone marks on Àmàlà in the logo, page titles and headings.
+	•	Plain-text fallback (URLs, SMS, hashtags): Amala Tiwa n Tiwa / amalatiwantiwa.
+	•	Never: "Amala Tiwa Tiwa", "Tiwa-Tiwa", "AmalaTiwa".
+	•	Endorsement line, used only where it builds trust: "by Grocery Bazaar".
+Colour palette (proposed)
+Role
+Name
+Hex
+Use
+Primary
+Amala Brown
+#4A2C1D
+Logo, headers, footer, dark sections
+CTA
+Ata Pepper Red
+#C8331F
+Order buttons, key links, sale badges
+Accent
+Gbegiri Gold
+#E3A72F
+Prices, highlights, "Signature" tags
+Support
+Ewedu Green
+#3F6B2A
+Veg tags, success states, small details
+Background
+Elubo Cream
+#FBF3E4
+Page background behind food photos
+Text
+Charcoal
+#1E1A17
+Body text on cream or white
+Surface
+White
+#FFFFFF
+Cards on cream
+Contrast rules: charcoal or brown text on cream passes WCAG AA. White text on red passes for buttons at 16px bold or larger. Never put gold text on cream; use gold as a fill with brown text on it.
+Typography (proposed, all free on Google Fonts)
+Use
+Font
+Weights
+Notes
+Headlines
+Bricolage Grotesque
+700, 800
+Street-loud "chop chop" energy. Alternative: Archivo Black
+Body and UI
+DM Sans
+400, 500, 700
+Readable on low-end Android. Alternative: Inter
+Yoruba accent phrases
+Fraunces Italic
+500
+Short phrases only, e.g. "tiwa n tiwa"
+Type scale (mobile / desktop): H1 40/64px, H2 30/44px, H3 22/28px, body 16/18px, small 14px. Line height 1.1 for headings, 1.6 for body. Test every font with à è ẹ ọ ṣ before shipping.
+Logo usage
+	•	Get vector files (SVG, AI or PDF) from the client or the Behance designer. Do not redraw the logo.
+	•	Versions needed: full colour on cream, reversed on brown, one-colour white, one-colour brown, square icon for favicon and WhatsApp profile.
+	•	Clear space: equal to the height of the "À" on all sides. Minimum width 120px on web, 25mm in print.
+	•	Never drop the tone marks, stretch, rotate, add shadows, or recolour outside the palette.
+Voice and tone
+	•	Personality: loud, warm, proud of Yoruba food, friend-to-friend ("padi padi"), honest value like GB.
+	•	Mix: headlines and social captions carry Pidgin and Yoruba flavour. Prices, addresses, hours and allergens stay in clear English.
+	•	Do: celebrate the ogunfe, call out areas by name ("Akesan people, we don land!"), keep sentences short.
+	•	Don't: use fine-dining language, overuse emoji on the website, or misspell "korrect" outside the signature phrase.
+	•	Phrases the brand already uses: "Our Ogbonge customer", "Korrect Amala and Ogunfe wey go make you lick your mouth and ask for more", "dey open tomorrow", "Delicious meal everyday".
+Taglines
+	•	Primary: Korrect Amala. Korrect Ogunfe.
+	•	Name line: Tiwa n Tiwa — Our Own Amala.
+	•	Craving line: Abula wey go make you lick your mouth.
+	•	Local line: Delicious meal, everyday, for your area GB.
+	•	Story line: Every plate na Lagos story.
+Hashtags
+#amalatiwantiwa #korrectamala #ogunfe #gbegiri #ewedu #abula #eforiro #amalainlagos, plus parent tags #grocerybazaar #yourpadipadistore.
+Photography and graphics
+	•	Overhead or 45-degree shots of real plates, steam visible, served in the brand's actual packs.
+	•	Warm daylight or warm tungsten; no cold blue light, no heavy filters.
+	•	Backgrounds: cream, wood or adire-print cloth. Show hands tearing amala and dipping into gbegiri and ewedu.
+	•	Graphic motif: a simple adire-inspired pattern (circles and lines) in brown on cream, used as a divider strip, never behind text.
+4. Design spec
+The site is built mobile-first around one main action: ordering from the menu page, with branch-finding second and WhatsApp as a backup. Most visitors will arrive from Instagram or TikTok on Android phones, so design at 375px first and scale up.
+Sitemap
+	•	Home /
+	•	Menu /menu (the main ordering page, with all categories)
+	•	Cart /cart
+	•	Checkout /checkout
+	•	Order confirmation and tracking /order/[orderNumber]
+	•	Branches /branches and /branches/[slug]
+	•	Party & Bulk Orders /bulk-orders (hidden until the client confirms the service)
+	•	About /about
+	•	Contact & FAQ /contact
+	•	Terms, Privacy, Refund policy
+	•	Admin dashboard /admin (staff only): live orders, menu manager, branch settings, reports
+Home page, top to bottom
+	•	Header: logo left, menu icon right (mobile). Desktop nav: Menu, Branches, Bulk Orders, About, Contact, plus a red "Order Now" button.
+	•	Hero: full-width plate photo (amala, gbegiri, ewedu, ogunfe). H1 "Korrect Amala. Korrect Ogunfe.", sub line, red "Order on WhatsApp" and brown-outline "Find a branch". Mobile: photo on top, text below. Desktop: two columns.
+	•	Signature plates: horizontal scroll of 5 cards (photo, name, one-line description, price in gold pill).
+	•	How to order: 3 icon steps (Pick your food, Send on WhatsApp, We deliver or you pick up).
+	•	Branches preview: 5 compact cards with area name, landmark and "Directions" link; "See all branches" button.
+	•	Reviews: 2–3 TikTok embeds (lazy) plus quote cards.
+	•	About teaser on brown background: the "tiwa n tiwa" meaning in Fraunces italic and a link to About.
+	•	Final CTA band in red: "Hungry? Your amala dey wait." and a WhatsApp button.
+	•	Footer: logo, quick links, branches, socials, WhatsApp number, "A Grocery Bazaar brand", copyright.
+Other pages
+	•	Menu: branch selector at the top, then sticky category tabs that highlight as you scroll, plus a search bar and filter chips (Signature, Spicy, Veg). Cards show 1 column on mobile, 2 on tablet and 3 on desktop. Each card has a square photo, name, local name, description, price, tags and an "Add" button. Tapping a card opens the item sheet with options. A floating cart bar on mobile shows the item count and subtotal.
+	•	Item sheet: photo, description, required choices (swallow size, soup), optional extras (proteins with prices), a quantity stepper, a note field and "Add to order — ₦total". It opens as a bottom sheet on mobile and a modal on desktop.
+	•	Cart: line items with their chosen options, edit/remove, quantity, then a breakdown of subtotal, packaging, delivery and total, plus a "Checkout" button. The empty state reads "Your plate empty o. Go fill am." and links back to the menu.
+	•	Checkout: one page in 3 blocks: Your details (name, phone, email optional), Delivery or Pickup (address and zone, or pickup time), Payment (Paystack, or pay on delivery if allowed). A sticky summary sits on desktop and a collapsible one on mobile. If the branch is closed, a banner shows the next opening time and the button is disabled.
+	•	Order tracking: a big order number, a status timeline (Received, Confirmed, Preparing, Ready / Out for delivery, Completed), items and total, a payment badge, and "Chat with branch" and "Order again" buttons. It updates live.
+	•	Branches: area filter chips, then branch cards (map thumbnail, address, landmark, hours, "Open now" badge, Directions, Order from here). Branch pages add a Google Map embed and LocalBusiness schema.
+	•	Bulk Orders: hero line "Owambe, office lunch or family party? We go feed everybody.", then a short enquiry form.
+	•	About: story, the name's meaning, what we cook, the GB connection and a photo grid.
+	•	Contact: WhatsApp, social links, GB parent contact, FAQ accordion (delivery areas, hours, payment, refunds, bulk orders).
+	•	Admin: a desktop-first dashboard. The live orders board has columns per status, each card showing order number, time, items, total and payment, plus a sound alert on new orders. It also has the menu manager (categories, items, options, sold-out toggles), branch settings (hours, zones, fees, online orders on/off) and daily reports.
+Menu categories and items
+The dishes below come from the brand's own posts and reviews. Prices come from the client; until then each item shows "Price coming soon" with Add disabled.
+Category
+Items
+Options on the item sheet
+Combos & Packs
+Amala + Abula (gbegiri, ewedu) + Ogunfe; Amala + Efo riro + Assorted; Ofada Rice + Ofada sauce + Assorted; Family Pack (serves 4)
+Swallow size, protein choice, extra soup
+Swallow
+Amala (small wrap, big wrap); others like Semo or Eba only if the client confirms
+Wrap size, quantity
+Soups
+Gbegiri, Ewedu, Abula (gbegiri + ewedu mix), Efo riro, Egusi, Fish stew, Afang, Edikang Ikong
+Portion size, add swallow, add protein
+Proteins
+Ogunfe (goat meat pepper stew), Assorted meat, Beef, Ponmo, Shaki, Fish, Egg
+Quantity per piece
+Rice & Mains
+Ofada rice with sauce, Jollof rice, Fried rice, White rice and stew, Yam porridge
+Add protein, add plantain
+Sides & Extras
+Extra stew, extra ewedu/gbegiri, plantain (dodo), takeaway pack
+Quantity
+Drinks
+Bottled water, Coca-Cola and other soft drinks, Zobo or Kunu if offered
+Size
+Beef, ponmo, shaki, egg, plantain, Semo/Eba, Zobo/Kunu and the Family Pack are typical amala-spot items added as suggestions. Remove any the client doesn't sell.
+Components
+Component
+Key states and details
+Button
+Primary (red bg, white text), Secondary (brown 2px outline), Ghost. Height 48px, radius 999px, hover darkens 8%, press scales to 0.97
+MenuItemCard
+Image, name, local name, description (2 lines max), price, tags, Add / quantity stepper
+BranchCard
+Area title, address, landmark, hours, "Open now" badge (green) computed from hours, Directions, Order
+CartDrawer
+Bottom sheet on mobile, right panel on desktop; items, stepper, subtotal, branch select, delivery/pickup toggle, name, address, Send on WhatsApp
+FloatingWhatsApp
+56px green-on-white circle, bottom-right, hidden while cart drawer is open
+MobileBottomBar
+Menu / Branches / Order, always visible under 768px
+ReviewCard
+Quote, name/handle, source icon (TikTok, Google)
+SectionDivider
+24px adire-pattern SVG strip
+Tag
+Signature (gold), Spicy (red), Veg (green), New (brown)
+Ordering components:
+Component
+Key states and details
+BranchSelector
+Dropdown or sheet with branch name, area and open/closed status; the choice is remembered
+CategoryTabs
+Sticky, horizontal scroll, scroll-spy highlight in red, 44px tall chips
+ItemDetailSheet
+Required groups marked "Required", radio for one choice, checkboxes for extras, live total on the add button
+FloatingCartBar
+Red bar above the bottom nav: "3 items · ₦6,500 — View cart"; it bumps when an item is added
+CheckoutForm
+Inline validation, Nigerian phone format (+234 / 0), zone fee shown as soon as a zone is picked
+OrderStatusTimeline
+Vertical steps; current step pulses in gold, done steps green, cancelled shown in red
+AdminOrderCard
+New (red border, sound), accepted, preparing, ready; one-tap status buttons
+Layout and spacing
+	•	Breakpoints: 375 (base), 768 (tablet), 1024 (desktop), 1280 (wide). Max content width 1200px.
+	•	Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96. Section padding 64px mobile, 96px desktop.
+	•	Radius: cards 20px, images 16px, pills 999px. Shadow: 0 6px 20px rgba(74,44,29,0.10).
+	•	Grid: 4 columns mobile, 8 tablet, 12 desktop, 16–24px gutters.
+Motion
+	•	Fade-up on section enter (200ms, ease-out, 40px travel), stagger cards by 60ms.
+	•	Cart count bump on add; drawer slides 250ms.
+	•	All motion off under prefers-reduced-motion.
+Accessibility
+	•	Tap targets at least 44px; visible 3px gold focus ring.
+	•	Alt text on every food photo describing the dish.
+	•	lang="en-NG" on the page; wrap Yoruba phrases in lang="yo".
+5. Technical spec
+Customers order and pay on the website. Next.js on Vercel serves the site, Supabase holds menus, branches and orders, and Paystack takes payment, confirmed by a server-side webhook. WhatsApp stays as a backup channel and as the branch notification line.
+Stack
+Layer
+Choice
+Why
+Framework
+Next.js 14+ App Router, TypeScript, Server Actions and Route Handlers
+SEO for public pages, server code for orders
+Styling
+Tailwind CSS with CSS-variable tokens
+Matches the brand tokens directly
+Fonts
+next/font (Bricolage Grotesque, DM Sans, Fraunces)
+Self-hosted, no layout shift
+Images
+next/image + Supabase Storage, AVIF/WebP
+Low-bandwidth Android users
+Database
+Supabase Postgres with Row Level Security
+Menu, branches, orders in one place
+Auth
+Supabase Auth for staff only; customers check out as guests by phone
+Less friction at checkout
+Realtime
+Supabase Realtime on orders
+Live tracking page and admin board
+Payments
+Paystack (card, transfer, USSD) + webhook verification
+Standard in Nigeria, settles in naira
+Cart state
+Zustand persisted to localStorage (try/catch)
+Survives refresh, no login
+Validation
+Zod + React Hook Form
+Same schema on client and server
+Notifications
+WhatsApp click-to-chat / Termii SMS to customer; email or WhatsApp alert to branch
+Branches see orders instantly
+Analytics
+Vercel Analytics: view_menu, add_to_cart, begin_checkout, purchase, whatsapp_click
+Measures the funnel
+Hosting
+Vercel + custom domain (e.g. amalatiwantiwa.com or .com.ng)
+Preview deploys, edge CDN
+Folder structure
+/app   layout.tsx            fonts, metadata, header/footer, analytics   page.tsx              Home   menu/page.tsx   branches/page.tsx   branches/[slug]/page.tsx   bulk-orders/page.tsx   about/page.tsx   contact/page.tsx   sitemap.ts  robots.ts  opengraph-image.tsx /components             Button, MenuItemCard, BranchCard, CartDrawer, ... /content                menu.json, branches.json, site.json /lib                    whatsapp.ts, hours.ts, format.ts, schema.ts /public/images          dishes/, branches/, brand/
+Data model
+{   "site": {     "name": "Àmàlà Tiwa n Tiwa",     "tagline": "Korrect Amala. Korrect Ogunfe.",     "whatsapp": "2349160444329",     "parent": { "name": "Grocery Bazaar", "url": "https://grocerybazaarltd.com" },     "socials": {       "instagram": "https://www.instagram.com/amalatiwantiwaofficial/",       "facebook": "https://www.facebook.com/amalatiwantiwaofficial/",       "tiktok": "https://www.tiktok.com/@amalatiwantiwaofficial"     },     "pricesUpdatedOn": "2026-11-24"   },   "menuItem": {     "id": "amala-abula",     "category": "swallow | soups | proteins | rice | drinks | combos",     "name": "Amala + Abula",     "localName": "Àmàlà atà Abula",     "description": "Soft amala with gbegiri and ewedu, topped with ogunfe.",     "price": 0,     "tags": ["signature"],     "image": "/images/dishes/amala-abula.webp",     "available": true   },   "branch": {     "slug": "akesan",     "name": "Akesan / Ewedogbon",     "area": "Alimosho",     "address": "Inside Grocery Bazaar, KM 13 LASU-Isheri Expressway, Ewedogbon Bus Stop, Akesan, Lagos",     "landmark": "Ewedogbon Bus Stop",     "geo": { "lat": 0, "lng": 0 },     "hours": { "mon-sat": "08:30-20:30", "sun": "09:30-20:30" },     "mapsUrl": "",     "whatsapp": "2349160444329",     "services": ["dine-in", "takeaway", "delivery"]   } }
+Prices set to 0 show as "Ask for price" until the client sends the real list. Hours and coordinates are placeholders to confirm.
+Database schema
+Prices are stored as integers in kobo (₦1 = 100 kobo) so totals never get rounding errors.
+Table
+Key columns
+branches
+id, slug, name, area, address, landmark, lat, lng, phone, whatsapp, hours (jsonb), accepts_online_orders, allows_pay_on_delivery, min_order_kobo, packaging_fee_kobo
+delivery_zones
+id, branch_id, name, fee_kobo, eta_minutes, active
+categories
+id, name, slug, sort_order, active
+menu_items
+id, category_id, name, local_name, description, base_price_kobo, image_url, tags (text[]), is_signature, active
+modifier_groups
+id, name, min_select, max_select, required
+modifier_options
+id, group_id, name, price_kobo, active
+item_modifier_groups
+item_id, group_id, sort_order
+branch_item_availability
+branch_id, item_id, available, sold_out_until
+orders
+id, order_number, branch_id, customer_name, customer_phone, customer_email, fulfilment (delivery or pickup), zone_id, address, scheduled_for, subtotal_kobo, delivery_fee_kobo, packaging_fee_kobo, total_kobo, payment_method, payment_status, status, notes, created_at
+order_items
+id, order_id, item_id, name_snapshot, unit_price_kobo, qty, line_total_kobo
+order_item_modifiers
+order_item_id, option_id, name_snapshot, price_kobo
+payments
+id, order_id, provider, reference, amount_kobo, status, raw (jsonb), verified_at
+order_status_events
+id, order_id, status, by_staff_id, note, created_at
+bulk_enquiries
+id, name, phone, event_date, guests, branch_id, details, status
+staff_profiles
+user_id, role (admin or branch_manager), branch_id
+Order lifecycle
+Status
+Set by
+Customer sees
+pending_payment
+Server, when an online-pay order is created
+"Waiting for payment"
+received
+Webhook after a verified payment, or straight away for pay on delivery
+"Order received"
+confirmed
+Branch staff
+"Kitchen don see your order"
+preparing
+Branch staff
+"Your food dey fire"
+ready / out_for_delivery
+Branch staff
+"Ready for pickup" or "Rider don carry am"
+completed
+Branch staff
+"Enjoy your meal!"
+cancelled
+Staff or system (unpaid after 30 min)
+Reason and refund note
+API and payment flow
+	•	The customer taps Place order. POST /api/orders validates the cart with Zod, re-prices every item and option from the database, checks that the branch is open and the items are available, then creates the order and returns the order number and a Paystack reference.
+	•	For online payment, the client opens Paystack Popup with that reference and the server-calculated amount.
+	•	POST /api/paystack/webhook checks the x-paystack-signature HMAC SHA512 against the secret key, then confirms the reference and amount match the order. Only then does it mark the payment as success and the order as received. The handler is idempotent on the reference.
+	•	A fallback GET /api/paystack/verify?reference= runs when the customer returns from payment, in case the webhook is late.
+	•	When an order becomes received, the branch is alerted: a realtime ping on the admin board, plus WhatsApp or email.
+	•	The tracking page subscribes to that order's status events with Supabase Realtime.
+Security rules
+	•	RLS is on for every table. The public can read only active menu, branch and zone data.
+	•	Customers never query orders directly. The tracking page calls a server route that needs both the order number and the last 4 digits of the phone.
+	•	Staff can read and update orders only for their own branch; admins see everything.
+	•	The Supabase service role key and the Paystack secret key live only in server env vars.
+	•	Order creation is rate-limited per IP and phone, and phone numbers are validated in Nigerian format.
+WhatsApp backup ordering
+	•	The cart holds { itemId, qty }[]; the subtotal is computed from menu.json.
+	•	At checkout the customer picks a branch, delivery or pickup, and enters a name (plus an address for delivery).
+	•	buildOrderMessage() formats the message: greeting, numbered items with qty x price, subtotal, branch, mode, name and address.
+	•	The link opens https://wa.me/{branch.whatsapp}?text={encodeURIComponent(message)}.
+	•	The click fires an analytics event whatsapp_order with page, branch and item count.
+Example message:
+Hello Àmàlà Tiwa n Tiwa! I want to order: 1. Amala + Abula x2 - ₦X 2. Ofada Rice x1 - ₦X Subtotal: ₦X Branch: Akesan / Ewedogbon Delivery to: <address> Name: <name>
+SEO
+	•	Metadata per page. Example title: "Àmàlà Tiwa n Tiwa | Korrect Amala & Ogunfe in Lagos". Descriptions under 155 characters.
+	•	JSON-LD: Restaurant (servesCuisine "Nigerian, Yoruba", priceRange "₦₦", hasMenu), Menu with MenuItems, and a LocalBusiness on each branch page.
+	•	Keywords to target: amala in Akesan, amala in Agbara, amala Egbeda, amala Ajah, amala Ikorodu, best amala in Lagos, gbegiri ewedu Lagos, ogunfe Lagos.
+	•	sitemap.xml, robots.txt, canonical URLs, Open Graph image (brand plate photo, 1200x630).
+	•	Outside the site: create or claim a Google Business Profile for each outlet and link it to its branch page.
+Performance budget
+	•	Lighthouse mobile: Performance 90+, Accessibility 100, Best Practices 100, SEO 100.
+	•	LCP under 2.5s on a slow 4G connection; hero image under 120KB; Home JS under 150KB gzipped.
+	•	TikTok embeds load only on tap or when scrolled into view (facade pattern).
+Deployment and handover
+	•	GitHub repo, then a Vercel project with preview deploys on every pull request.
+	•	Connect the custom domain, force HTTPS, set up www to redirect to the apex domain.
+	•	Hand over a short guide on how to edit menu.json and branches.json (or a CMS login in v2).
+	•	QA on a real low-end Android phone and on iPhone Safari before launch.
+Version 2 ideas
+	•	Customer accounts with saved addresses and order history.
+	•	Rider assignment and live delivery tracking.
+	•	Chowdeck / Glovo links per branch.
+	•	Loyalty points or a stamp card.
+	•	Promo codes and daily specials.
+6. Website copy deck
+This is ready-to-use text for every section. Prices and hours stay as placeholders until the client confirms them.
+Home
+	•	Hero H1: Korrect Amala. Korrect Ogunfe.
+	•	Hero sub: Soft amala, rich gbegiri, fresh ewedu and our famous ogunfe, cooked fresh every day inside Grocery Bazaar stores across Lagos.
+	•	Buttons: Order Now · Find a branch
+	•	Signature plates title: Wetin you go chop today?
+	•	Plate lines:
+	•	Amala + Abula: amala with gbegiri and ewedu, the way e suppose be.
+	•	Ogunfe: goat meat in pepper stew wey go make you lick your mouth.
+	•	Ofada Rice: local rice with bold, peppery ofada sauce.
+	•	Efo Riro: rich vegetable soup loaded with assorted.
+	•	Calabar Specials: afang and edikang ikong, when you want something different.
+	•	How to order: 1. Pick your food from the menu. 2. Pay online or on delivery. 3. We deliver hot, or you pick up at your GB.
+	•	Branches title: We dey your area.
+	•	Reviews title: Our Ogbonge customers don talk.
+	•	About teaser: Tiwa n tiwa means "ours is ours". This is Lagos's own amala, cooked like home and served like family.
+	•	Final CTA: Hungry? Your amala dey wait. [Order Now]
+Menu
+	•	Title: Our Menu
+	•	Intro: Everything is cooked fresh every day. Prices may change, so check the date below.
+	•	Note: Prices updated on [date]. Final price is confirmed on WhatsApp.
+Cart, checkout and tracking
+	•	Empty cart: Your plate empty o. Go fill am. [See menu]
+	•	Cart button: Checkout · ₦[total]
+	•	Checkout headings: Your details · Delivery or pickup · Payment
+	•	Branch closed: This branch don close for today. We open again [day, time].
+	•	Place order button: Place order · ₦[total]
+	•	Payment success: Payment don land! Your order number is [ATT-2411-0042].
+	•	Payment failed: Payment no go through. Try again or pick pay on delivery.
+	•	Tracking title: Order [number]
+	•	Statuses: Order received · Kitchen don see your order · Your food dey fire · Ready for pickup / Rider don carry am · Enjoy your meal!
+	•	Sold out: Finished for today
+Branches
+	•	Title: Find Your Nearest Àmàlà Tiwa n Tiwa
+	•	Intro: Find us inside Grocery Bazaar stores in Akesan, Agbara, Egbeda, Ajah and Ikorodu.
+Bulk Orders
+	•	Title: Owambe, office lunch or family party? We go feed everybody.
+	•	Body: Tell us the date, how many people and what you want. We'll come back to you on WhatsApp with a quote.
+About
+Àmàlà Tiwa n Tiwa is Lagos's own amala spot, born in 2024 from the Grocery Bazaar family. We serve korrect amala with gbegiri, ewedu and our famous ogunfe, plus efo riro, egusi, Ofada rice and more, cooked fresh every day at prices wey make sense.
+Tiwa n tiwa means "ours is ours", and that's how we treat every customer: like family. Find us inside GB stores across Lagos, or order on WhatsApp and we go deliver am hot.
+FAQ
+	•	Do you deliver? Yes. Send your order and address on WhatsApp and we'll confirm the delivery fee and time.
+	•	What are your opening hours? [Confirm per branch.]
+	•	How do I pay? [Confirm: transfer, POS, cash on delivery.]
+	•	Do you take bulk or party orders? [Confirm with client.]
+	•	Which areas do you deliver to? [Confirm per branch.]
+SEO meta
+	•	Home title: Àmàlà Tiwa n Tiwa | Korrect Amala & Ogunfe in Lagos
+	•	Home description: Fresh amala, gbegiri, ewedu and ogunfe inside Grocery Bazaar stores in Akesan, Agbara, Egbeda, Ajah and Ikorodu. Order on WhatsApp.
+	•	Menu title: Menu & Prices | Àmàlà Tiwa n Tiwa
+	•	Branches title: Branches in Lagos | Àmàlà Tiwa n Tiwa
+7. Client confirmation checklist
+Get these from the client before building pages that depend on them. The logo, prices and branch hours block launch.
+	•	☐ Official logo files (SVG/AI/PDF) and the real brand colours and fonts from the Behance identity
+	•	☐ Full current menu with prices, portion sizes and combos
+	•	☐ Final branch list with exact addresses, Google Maps pins and hours for each
+	•	☐ Whether Ikorodu (Sagamu Road) and "Abeke Alamala" in Ikeja belong to the brand
+	•	☐ WhatsApp numbers per branch, or confirm that +234 916 044 4329 handles all orders
+	•	☐ Delivery areas, fees and payment methods
+	•	☐ Whether they offer catering or bulk orders (shows or hides the Bulk Orders page)
+	•	☐ Real food and branch photos, or permission to do a photo shoot
+	•	☐ Permission to embed creator TikTok reviews
+	•	☐ Domain name choice and who pays for it; Paystack business account (or the GB account) for online payments, plus delivery zones, fees, packaging fee and minimum order per branch; who at each branch watches the admin orders board
+	•	☐ Brand contact email
+	•	☐ Legal name for the footer (Grocery Bazaar Ltd or a separate company)
+Sources
+	•	Facebook: amalatiwantiwaofficial
+	•	Instagram: @amalatiwantiwaofficial
+	•	Grocery Bazaar on LinkedIn
+	•	Grocery Bazaar on ZoomInfo
+	•	Chowdeck listing (Abeke Alamala / amala-tiwa-n-tiwa-ikorodu)
+	•	Swoop: Abeke Alamala
+	•	TikTok: Tiwantiwa food reviews
+	•	TikTok: best amala spot in Ikorodu
+	•	Finelib: Grocery Bazaar
+	•	Behance search: Tiwa branding

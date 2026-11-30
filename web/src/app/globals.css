@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/*
+ * Àmàlà Tiwa n Tiwa tokens. Source: docs/design-direction.md §2–3.
+ * Colour values are sampled from the logo and the brand's social posts.
+ * Components style against the semantic names below, never raw hex.
+ */
+@theme {
+  /* Brand */
+  --color-vermilion: #fc3e02; /* logo field: large fills, display type ≥24px only */
+  --color-ata: #c93100; /* CTA: every button/link carrying text (5.35:1 with white) */
+  --color-ata-deep: #b82d00; /* CTA hover / pressed */
+  --color-ink: #363435; /* logo wordmark: running text */
+  --color-ink-deep: #1e1a17; /* small text on vermilion */
+  --color-paper: #ffffff;
+  --color-peach: #fee0d6; /* second ground: bands, sheets, chips */
+  --color-peach-deep: #fcc9b8; /* chip pressed / divider on peach */
+  --color-clay: #833f22; /* local names, secondary heads */
+  --color-halo: #c8502e; /* plate halo behind dish photos (decorative) */
+  --color-gbegiri: #e3a72f; /* price pill fill, focus ring, status pulse */
+  --color-ewedu: #3f6b2a; /* veg, open now, success */
+  --color-muted: #6b625c; /* notes only */
+  --color-line: #ece4df; /* hairlines on white */
+  --color-cream: #fff6f2; /* softest warm ground, between paper and peach */
+
+  /* Type */
+  --font-display: var(--font-anybody), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-yoruba: var(--font-fraunces), Georgia, serif;
+
+  /* Fluid scale (five steps) */
+  --text-display-xl: clamp(3.5rem, 11vw, 10.5rem);
+  --text-display-xl--line-height: 0.86;
+  --text-display: clamp(2.25rem, 5.2vw, 4.75rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(1.375rem, 2vw, 1.75rem);
+  --text-title--line-height: 1.1;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+
+  /* Radii: pill everywhere for controls, full circle for dishes, 20px for interiors */
+  --radius-panel: 1.25rem;
+
+  /* Only floating things cast a shadow */
+  --shadow-float: 0 10px 30px -8px rgb(54 52 53 / 0.28), 0 2px 6px rgb(54 52 53 / 0.08);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gbegiri);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-peach-deep);
+    color: var(--color-ink-deep);
+  }
+}
+
+/* Anybody is variable on width: named widths keep markup readable. */
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 860;
+  letter-spacing: -0.012em;
+}
+/* Dish names, card titles, UI heads: clean extra-bold sans, tight. */
+@utility font-chunky {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.022em;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Motion: reveal on scroll (IntersectionObserver adds data-shown). */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 260ms var(--ease-out-soft),
+    translate 260ms var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+[data-reveal][data-shown] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@keyframes cart-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(227 167 47 / 0.55); }
+  100% { box-shadow: 0 0 0 12px rgb(227 167 47 / 0); }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+}
