@@ -19,7 +19,7 @@ export const CategoryTabs: FC<CategoryTabsProps> = ({ categories, active, onPick
   }, [active])
 
   return (
-    <nav aria-label="Menu sections" className="sticky top-16 z-30 border-b border-[#e6a18c] bg-vermilion md:top-20">
+    <nav aria-label="Menu sections" className="sticky top-16 z-30 border-b border-line bg-paper md:top-20">
       <ul ref={listRef} className="no-scrollbar mx-auto flex max-w-[78rem] gap-2 overflow-x-auto px-4 py-2.5 md:px-8">
         {categories.map((category) => {
           const isActive = category.slug === active
@@ -34,7 +34,7 @@ export const CategoryTabs: FC<CategoryTabsProps> = ({ categories, active, onPick
                 }}
                 className={cn(
                   'inline-flex h-11 items-center rounded-full px-4 text-small font-bold transition-[background-color,color] duration-200 ease-out-soft',
-                  isActive ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-peach',
+                  isActive ? 'bg-ata text-paper' : 'bg-peach text-ink hover:bg-peach-deep',
                 )}
               >
                 {category.name}
