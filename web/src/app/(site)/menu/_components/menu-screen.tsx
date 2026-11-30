@@ -154,9 +154,10 @@ export const MenuScreen: FC = () => {
 
       {sections.length > 0 ? <CategoryTabs categories={sections.map((section) => section.category)} active={active} onPick={jumpTo} /> : null}
 
-      <div className="mx-auto max-w-[78rem] px-1 md:px-4">
+      <div className="bg-vermilion px-3 pb-8 sm:px-5 md:px-8 md:pb-12">
+       <div className="mx-auto max-w-[82rem] border-x-[5px] border-[#eee6ad] px-2 pb-3 sm:px-4 md:px-5">
         {sections.length === 0 ? (
-          <div className="px-3 py-16 text-center">
+          <div className="rounded-panel bg-[#eaf4f2] px-3 py-16 text-center">
             <p className="font-chunky text-title">We no find &ldquo;{query}&rdquo;.</p>
             <p className="mt-2 text-ink">Try another name, or clear the filters.</p>
             <button type="button" onClick={() => { setQuery(''); setFilters([]) }} className="mt-6 inline-flex h-12 items-center rounded-full bg-ata px-6 font-bold text-paper">
@@ -164,27 +165,30 @@ export const MenuScreen: FC = () => {
             </button>
           </div>
         ) : (
-          sections.map(({ category, items: sectionItems }) => (
-            <section key={category.slug} id={category.slug} aria-labelledby={`${category.slug}-title`} className="scroll-mt-36 pt-8 md:scroll-mt-40">
-              <div className="flex items-baseline justify-between gap-4 px-3 md:px-4">
-                <h2 id={`${category.slug}-title`} className="font-condensed text-[2rem] leading-none text-ink md:text-[2.5rem]">{category.name}</h2>
-                <p className="text-small text-clay">{category.blurb}</p>
+          <div className="grid gap-4 pt-3 md:grid-cols-2 md:gap-5">
+           {sections.map(({ category, items: sectionItems }) => (
+            <section key={category.slug} id={category.slug} aria-labelledby={`${category.slug}-title`} className="scroll-mt-36 rounded-[1.5rem] bg-[#eaf4f2] px-4 pb-4 pt-5 shadow-[0_8px_18px_rgb(30_26_23/0.12)] sm:px-6 sm:pb-5 md:scroll-mt-40 md:rounded-[1.75rem] md:px-7">
+              <div className="flex items-baseline justify-between gap-3 border-b border-[#b8ccca] pb-2">
+                <h2 id={`${category.slug}-title`} className="font-chunky text-[1.1rem] uppercase leading-tight tracking-wide text-ata sm:text-[1.25rem]">{category.name}</h2>
+                <p className="hidden text-right text-xs text-muted sm:block">{category.blurb}</p>
               </div>
-              <ul className="mt-3 grid gap-1 md:grid-cols-2 md:gap-x-4 xl:grid-cols-3">
+              <ul className="mt-1 grid">
                 {sectionItems.map((item) => (
                   <MenuRow key={item.id} item={item} soldOut={soldOut.has(item.id)} inCart={qtyByItem.get(item.id) ?? 0} onOpen={onOpen} />
                 ))}
               </ul>
             </section>
-          ))
+           ))}
+          </div>
         )}
 
-        <aside className="mx-3 mt-12 flex flex-col items-start gap-4 rounded-panel bg-peach p-6 md:mx-4 md:flex-row md:items-center md:justify-between">
+        <aside className="mt-5 flex flex-col items-start gap-4 rounded-panel bg-paper p-6 md:flex-row md:items-center md:justify-between">
           <p className="font-bold">Prefer to order by chat? Send your order on WhatsApp and the branch will confirm.</p>
           <a href={whatsappLink(branch?.whatsapp ?? '2349160444329', 'Hello Àmàlà Tiwa n Tiwa! I want to order:')} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-ewedu px-5 font-bold text-paper">
             <WhatsAppIcon className="size-5" /> Order on WhatsApp
           </a>
         </aside>
+       </div>
       </div>
 
       <ItemSheet item={openItem} groups={openGroups} soldOut={openItem ? soldOut.has(openItem.id) : false} onClose={onClose} />

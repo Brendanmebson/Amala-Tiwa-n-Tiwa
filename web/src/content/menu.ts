@@ -153,7 +153,7 @@ const itemSeeds: readonly ItemSeed[] = [
   { id: 'edikang-ikong', category: 'soups', name: 'Edikang Ikong', description: 'Calabar special. Confirm availability.', tags: [], active: false },
 
   // Proteins (menu board)
-  { id: 'ogunfe', category: 'proteins', name: 'Ogufe', localName: 'Goat meat pepper stew', description: 'Our famous goat meat in pepper stew. Lick-your-mouth level.', unit: 'per piece', image: serving('goat-meat-asun', 'Goat meat cooked in pepper with onions'), tags: ['signature', 'spicy'] },
+  { id: 'ogunfe', category: 'proteins', name: 'Ogunfe', localName: 'Goat meat pepper stew', description: 'Our famous goat meat in pepper stew. Lick-your-mouth level.', unit: 'per piece', image: serving('goat-meat-asun', 'Goat meat cooked in pepper with onions'), tags: ['signature', 'spicy'] },
   { id: 'assorted', category: 'proteins', name: 'Assorted', localName: 'Shaki, ponmo, roundabout', description: 'Mixed offal pieces in stew.', unit: 'per piece', image: real('assorted-in-stew', 'A bowl of assorted meat in pepper stew'), tags: [] },
   { id: 'small-beef', category: 'proteins', name: 'Small beef', description: 'Beef in stew.', unit: 'per piece', image: real('beef-in-stew', 'Pieces of beef in pepper stew'), tags: [] },
   { id: 'big-beef', category: 'proteins', name: 'Big beef', description: 'A bigger cut of beef in stew.', unit: 'per piece', image: real('assorted-pot', 'A pot of beef and assorted meat in stew at the counter'), tags: [] },
