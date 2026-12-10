@@ -2,6 +2,7 @@
 
 import type { FC } from 'react'
 import { cn } from '@/lib/cn'
+import { MinusIcon, PlusIcon } from './icons'
 
 type QuantityStepperProps = {
   value: number
@@ -21,11 +22,11 @@ export const QuantityStepper: FC<QuantityStepperProps> = ({ value, onChange, min
   return (
     <div role="group" aria-label={label} className={cn('inline-flex items-center rounded-full bg-paper shadow-[inset_0_0_0_1.5px_var(--color-line)]', className)}>
       <button type="button" className={control} onClick={() => onChange(value - 1)} disabled={value <= min} aria-label={`One less ${label}`}>
-        <svg viewBox="0 0 16 16" className="size-4" aria-hidden><path d="M3 8h10" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" /></svg>
+        <MinusIcon className="size-4" />
       </button>
       <output aria-live="polite" className={cn('tabular text-center font-bold', size === 'sm' ? 'w-6 text-small' : 'w-8')}>{value}</output>
       <button type="button" className={control} onClick={() => onChange(value + 1)} disabled={value >= max} aria-label={`One more ${label}`}>
-        <svg viewBox="0 0 16 16" className="size-4" aria-hidden><path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" /></svg>
+        <PlusIcon className="size-4" />
       </button>
     </div>
   )

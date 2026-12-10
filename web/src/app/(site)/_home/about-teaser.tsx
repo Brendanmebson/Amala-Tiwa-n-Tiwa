@@ -9,7 +9,7 @@ export const AboutTeaser: FC = () => (
     <div className="mx-auto grid max-w-[78rem] items-center gap-12 px-4 md:grid-cols-12 md:px-8">
       <div className="relative aspect-[4/5] md:col-span-5">
         <div className="absolute inset-0 overflow-hidden rounded-[2rem]">
-          <Image src="/images/place/serving.jpg" alt="Staff in Ankara-print aprons serving from steel pots at the Ikorodu counter" fill sizes="(min-width: 768px) 40vw, 92vw" className="object-cover" />
+          <Image quality={90} src="/images/place/serving.jpg" alt="Staff in Ankara-print aprons serving from steel pots at the Ikorodu counter" fill sizes="(min-width: 768px) 40vw, 92vw" className="object-cover" />
         </div>
       </div>
       <div className="md:col-span-6 md:col-start-7">

@@ -54,7 +54,7 @@ const StyleguidePage = () => (
       </ul>
     </Block>
 
-    <Block title="Type · Anybody / Plus Jakarta Sans / Fraunces italic">
+    <Block title="Type · Montserrat (Black display, ExtraBold heads, Medium body, italic Yoruba)">
       <p className="font-condensed text-display-xl">Korrect Ògúnfẹ̀</p>
       <p className="font-condensed text-display">Display · Ẹ̀fọ́ rírò, Gbègìrì, Ṣọ̀kọ̀</p>
       <p className="font-chunky text-title">Title · Àmàlà + Abula · ₦2,500</p>

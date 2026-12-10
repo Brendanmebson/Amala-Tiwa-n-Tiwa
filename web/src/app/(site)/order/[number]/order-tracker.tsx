@@ -3,7 +3,7 @@
 import { useEffect, useState, type FC } from 'react'
 import { Badge } from '@/components/atoms/badge'
 import { ButtonLink } from '@/components/atoms/button'
-import { WhatsAppIcon } from '@/components/atoms/icons'
+import { CheckIcon, WhatsAppIcon } from '@/components/atoms/icons'
 import { useCatalog } from '@/components/organisms/catalog-provider'
 import { findBranchIn } from '@/domain/catalog'
 import { CUSTOMER_STATUS_LABEL, type OrderStatus, type PublicOrder } from '@/domain/order'
@@ -120,7 +120,7 @@ export const OrderTracker: FC<Props> = ({ initial, token, paystackReference, jus
                       className={cn('relative grid size-8 place-items-center rounded-full', done && 'bg-ewedu text-paper', current && 'bg-gbegiri text-ink-deep', !done && !current && 'bg-line')}
                       style={current ? { animation: 'status-pulse 1.6s var(--ease-out-soft) infinite' } : undefined}
                     >
-                      {done ? <svg viewBox="0 0 16 16" className="size-4"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
+                      {done ? <CheckIcon className="size-4" /> : null}
                     </span>
                     <div className="pt-1">
                       <p className={cn('font-bold', !done && !current && 'text-muted')}>{CUSTOMER_STATUS_LABEL[status]}{current ? <span className="sr-only"> (current)</span> : null}</p>

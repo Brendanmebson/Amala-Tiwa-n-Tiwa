@@ -1,5 +1,6 @@
 import type { ComponentProps, FC, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { CheckIcon, ChevronDownIcon } from './icons'
 
 const fieldBase =
   'h-12 w-full rounded-full bg-paper px-5 text-body text-ink shadow-[inset_0_0_0_1.5px_var(--color-line)] transition-shadow duration-150 placeholder:text-muted hover:shadow-[inset_0_0_0_1.5px_var(--color-muted)] focus:shadow-[inset_0_0_0_2px_var(--color-ink)] focus:outline-none aria-[invalid=true]:shadow-[inset_0_0_0_2px_var(--color-ata)]'
@@ -27,7 +28,7 @@ export const Textarea: FC<ComponentProps<'textarea'>> = ({ className, ...props }
 export const Select: FC<ComponentProps<'select'>> = ({ className, children, ...props }) => (
   <div className="relative">
     <select className={cn(fieldBase, 'appearance-none pr-12', className)} {...props}>{children}</select>
-    <svg viewBox="0 0 16 16" aria-hidden className="pointer-events-none absolute right-5 top-1/2 size-4 -translate-y-1/2 text-ink"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    <ChevronDownIcon className="pointer-events-none absolute right-5 top-1/2 size-4.5 -translate-y-1/2 text-ink" />
   </div>
 )
 
@@ -47,7 +48,7 @@ export const Choice: FC<ChoiceProps> = ({ kind, label, aside, className, disable
       {kind === 'radio' ? (
         <span className="size-2 rounded-full bg-paper" />
       ) : (
-        <svg viewBox="0 0 16 16" className="size-3.5 text-paper"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <CheckIcon className="size-3.5 text-paper" />
       )}
     </span>
     <span className="flex-1 font-medium">{label}</span>

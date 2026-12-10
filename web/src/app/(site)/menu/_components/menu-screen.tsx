@@ -167,7 +167,7 @@ export const MenuScreen: FC = () => {
           sections.map(({ category, items: sectionItems }) => (
             <section key={category.slug} id={category.slug} aria-labelledby={`${category.slug}-title`} className="scroll-mt-36 pt-8 md:scroll-mt-40">
               <div className="flex items-baseline justify-between gap-4 px-3 md:px-4">
-                <h2 id={`${category.slug}-title`} className="font-condensed text-[2rem] leading-none text-ink md:text-[2.5rem]">{category.name}</h2>
+                <h2 id={`${category.slug}-title`} className="flex items-center gap-3 font-condensed text-[2rem] leading-none text-ink md:text-[2.5rem]"><span aria-hidden className="size-3 rounded-full bg-board-pink" />{category.name}</h2>
                 <p className="text-small text-clay">{category.blurb}</p>
               </div>
               <ul className="mt-3 grid gap-1 md:grid-cols-2 md:gap-x-4 xl:grid-cols-3">

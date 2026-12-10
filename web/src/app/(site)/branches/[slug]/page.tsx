@@ -53,7 +53,7 @@ const BranchPage = async ({ params }: Props) => {
           />
           {branch.slug === 'ikorodu' ? (
             <div className="relative aspect-[16/9] overflow-hidden rounded-panel">
-              <Image src="/images/place/dining-room.jpg" alt="The dining room at the Ikorodu branch, full of customers" fill sizes="(min-width: 1024px) 55vw, 92vw" className="object-cover" />
+              <Image quality={90} src="/images/place/dining-room.jpg" alt="The dining room at the Ikorodu branch, full of customers" fill sizes="(min-width: 1024px) 55vw, 92vw" className="object-cover" />
             </div>
           ) : null}
         </div>

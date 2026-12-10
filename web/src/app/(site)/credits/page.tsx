@@ -21,7 +21,7 @@ const CreditsPage = () => (
       {photoCredits.map((credit) => (
         <li key={credit.file} className="flex items-center gap-4 rounded-panel bg-cream p-3">
           <span className="relative size-16 shrink-0 overflow-hidden rounded-full">
-            <Image src={`/images/dishes/serving/${credit.file}.jpg`} alt="" fill sizes="64px" className="object-cover" />
+            <Image quality={90} src={`/images/dishes/serving/${credit.file}.jpg`} alt="" fill sizes="64px" className="object-cover" />
           </span>
           <span className="min-w-0 text-small">
             <a href={credit.url} className="font-bold text-ink underline-offset-4 hover:underline">{credit.title}</a>

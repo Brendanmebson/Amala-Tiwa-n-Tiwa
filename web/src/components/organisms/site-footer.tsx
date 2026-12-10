@@ -35,7 +35,7 @@ export const SiteFooter: FC = () => (
 
       <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t-2 border-ink-deep/20 pt-10 md:grid-cols-6 lg:grid-cols-12">
         <div className="col-span-2 md:col-span-6 lg:col-span-4">
-          <h2 className="text-small font-bold uppercase tracking-[0.08em]">Order on WhatsApp</h2>
+          <h2 className="font-chunky text-title">Order on WhatsApp</h2>
           <a href={whatsappLink(site.whatsapp)} className="tabular mt-3 inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-title font-bold text-ink-deep hover:underline">
             <WhatsAppIcon className="size-6" />
             {site.whatsappDisplay}
@@ -43,7 +43,7 @@ export const SiteFooter: FC = () => (
           <p className="mt-3 max-w-xs text-small">Branches across Lagos. Order from the one near you.</p>
         </div>
         <nav aria-label="Footer" className="col-span-2 md:col-span-3 lg:col-span-3">
-          <h2 className="text-small font-bold uppercase tracking-[0.08em]">Pages</h2>
+          <h2 className="font-chunky text-title">Pages</h2>
           <ul className="mt-2 grid grid-cols-2 gap-x-6 lg:grid-cols-1">
             {LINKS.map((link) => (
               <li key={link.href}><Link href={link.href} className={linkStyle}>{link.label}</Link></li>
@@ -51,7 +51,7 @@ export const SiteFooter: FC = () => (
           </ul>
         </nav>
         <div className="md:col-span-2 lg:col-span-3">
-          <h2 className="text-small font-bold uppercase tracking-[0.08em]">Branches</h2>
+          <h2 className="font-chunky text-title">Branches</h2>
           <ul className="mt-2 grid">
             {branches.map((branch) => (
               <li key={branch.slug}><Link href={`/branches/${branch.slug}`} className={linkStyle}>{branch.name}</Link></li>
@@ -59,7 +59,7 @@ export const SiteFooter: FC = () => (
           </ul>
         </div>
         <div className="md:col-span-1 lg:col-span-2">
-          <h2 className="text-small font-bold uppercase tracking-[0.08em]">Follow</h2>
+          <h2 className="font-chunky text-title">Follow</h2>
           <ul className="mt-2 grid">
             <li><a href={site.socials.instagram} className={linkStyle}>Instagram</a></li>
             <li><a href={site.socials.tiktok} className={linkStyle}>TikTok</a></li>

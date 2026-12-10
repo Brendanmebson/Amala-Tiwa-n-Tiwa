@@ -6,7 +6,7 @@ export const twMergeConfig = {
   extend: {
     theme: {
       text: ['display-xl', 'display', 'title', 'body', 'small'],
-      color: ['vermilion', 'ata', 'ata-deep', 'ink', 'ink-deep', 'paper', 'peach', 'peach-deep', 'clay', 'halo', 'gbegiri', 'ewedu', 'muted', 'line'],
+      color: ['vermilion', 'ata', 'ata-deep', 'ink', 'ink-deep', 'paper', 'peach', 'peach-deep', 'clay', 'halo', 'gbegiri', 'ewedu', 'muted', 'line', 'cream'],
       radius: ['panel'],
       shadow: ['float'],
     },

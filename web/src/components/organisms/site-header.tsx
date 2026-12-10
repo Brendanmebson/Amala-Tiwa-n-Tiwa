@@ -2,15 +2,21 @@ import Link from 'next/link'
 import type { FC } from 'react'
 import { ButtonLink } from '@/components/atoms/button'
 import { Logo } from '@/components/atoms/logo'
-import { BranchChip } from './branch-chip'
 import { CartButton } from './cart-button'
+import { MobileNav, type NavLink } from './mobile-nav'
+import { isBulkEnabled } from '@/lib/features'
 
 const NAV = [
   { href: '/menu', label: 'Menu' },
   { href: '/branches', label: 'Branches' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
-] as const
+] as const satisfies readonly NavLink[]
+
+const MOBILE_EXTRA: readonly NavLink[] = [
+  { href: '/track', label: 'Track your order' },
+  ...(isBulkEnabled() ? [{ href: '/bulk-orders', label: 'Party & bulk orders' }] : []),
+]
 
 export const SiteHeader: FC = () => (
   <header className="sticky top-0 z-40 border-b border-line/0 bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
@@ -27,10 +33,10 @@ export const SiteHeader: FC = () => (
           ))}
         </ul>
       </nav>
-      <div className="ml-auto flex items-center gap-2 md:gap-3">
-        <BranchChip />
+      <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2 md:gap-3">
         <ButtonLink href="/menu" size="sm" className="hidden lg:inline-flex">Order now</ButtonLink>
         <CartButton />
+        <MobileNav primary={NAV} secondary={MOBILE_EXTRA} />
       </div>
     </div>
   </header>

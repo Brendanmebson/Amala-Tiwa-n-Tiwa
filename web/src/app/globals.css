@@ -22,17 +22,20 @@
   --color-muted: #6b625c; /* notes only */
   --color-line: #ece4df; /* hairlines on white */
   --color-cream: #fff6f2; /* softest warm ground, between paper and peach */
+  --color-board-pink: #c7456f; /* panel titles and Yoruba dish names, from the printed board */
 
   /* Type */
-  --font-display: var(--font-anybody), 'Arial Narrow', sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-yoruba: var(--font-fraunces), Georgia, serif;
+  /* Montserrat everywhere (the in-store menu board's face); roles differ by weight only. */
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-yoruba: var(--font-montserrat), system-ui, sans-serif;
 
   /* Fluid scale (five steps) */
-  --text-display-xl: clamp(3.5rem, 11vw, 10.5rem);
-  --text-display-xl--line-height: 0.86;
-  --text-display: clamp(2.25rem, 5.2vw, 4.75rem);
-  --text-display--line-height: 0.92;
+  /* Montserrat Black is far wider than a condensed face: the display steps are smaller to match. */
+  --text-display-xl: clamp(2.75rem, 8.2vw, 7.75rem);
+  --text-display-xl--line-height: 0.94;
+  --text-display: clamp(2rem, 4.4vw, 4rem);
+  --text-display--line-height: 1;
   --text-title: clamp(1.375rem, 2vw, 1.75rem);
   --text-title--line-height: 1.1;
   --text-body: 1rem;
@@ -44,7 +47,7 @@
   --radius-panel: 1.25rem;
 
   /* Only floating things cast a shadow */
-  --shadow-float: 0 10px 30px -8px rgb(54 52 53 / 0.28), 0 2px 6px rgb(54 52 53 / 0.08);
+  --shadow-float: 0 18px 40px -18px rgb(54 52 53 / 0.26), 0 2px 6px rgb(54 52 53 / 0.06);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -67,6 +70,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
+    font-weight: 500;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -89,18 +93,17 @@
   }
 }
 
-/* Anybody is variable on width: named widths keep markup readable. */
+/* Display heads: Montserrat ExtraBold, tight. Still bold as the board, a little calmer. */
 @utility font-condensed {
   font-family: var(--font-display);
-  font-stretch: 66%;
-  font-weight: 860;
-  letter-spacing: -0.012em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 /* Dish names, card titles, UI heads: clean extra-bold sans, tight. */
 @utility font-chunky {
   font-family: var(--font-sans);
-  font-weight: 800;
-  letter-spacing: -0.022em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 @utility eyebrow {
   font-family: var(--font-sans);
@@ -155,6 +158,19 @@
 @keyframes pop-in {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
   to { opacity: 1; transform: none; }
+}
+/* Exits are quicker and quieter than entrances. */
+@keyframes sheet-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes pop-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6px) scale(0.985); }
 }
 
 @media (prefers-reduced-motion: reduce) {

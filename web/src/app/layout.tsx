@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Anybody, Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Montserrat } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { CartHydrator } from '@/components/organisms/cart-hydrator'
 import { CatalogProvider } from '@/components/organisms/catalog-provider'
@@ -10,12 +10,11 @@ import './globals.css'
 export const dynamic = 'force-dynamic'
 
 /*
+ * One family site-wide: Montserrat, as on the in-store menu board.
  * Subsets: latin-ext carries ṣ (U+1E63); vietnamese carries ẹ (U+1EB9) and ọ (U+1ECD).
  * Without vietnamese, ẹ and ọ silently fall back to a system font (design-direction §3).
  */
-const anybody = Anybody({ subsets: ['latin', 'latin-ext', 'vietnamese'], axes: ['wdth'], variable: '--font-anybody', display: 'swap' })
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext', 'vietnamese'], weight: ['400', '500', '700', '800'], variable: '--font-jakarta', display: 'swap' })
-const fraunces = Fraunces({ subsets: ['latin', 'latin-ext', 'vietnamese'], style: 'italic', weight: '500', variable: '--font-fraunces', display: 'swap' })
+const montserrat = Montserrat({ subsets: ['latin', 'latin-ext', 'vietnamese'], style: ['normal', 'italic'], variable: '--font-montserrat', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#FC3E02', width: 'device-width', initialScale: 1 }
 
 const RootLayout = async ({ children }: { children: ReactNode }) => (
-  <html lang="en-NG" className={`${anybody.variable} ${jakarta.variable} ${fraunces.variable}`}>
+  <html lang="en-NG" className={montserrat.variable}>
     <body className="min-h-dvh">
       <noscript>
         <style>{'[data-reveal]{opacity:1!important;translate:none!important}'}</style>

@@ -25,7 +25,7 @@ export const Reviews: FC = () => (
           <li key={review.id} data-reveal style={stagger(index)} className={`w-[74vw] max-w-80 shrink-0 snap-center md:w-auto md:max-w-none ${index === 1 ? 'md:mt-16' : ''}`}>
             <figure>
               <ReviewVideo video={review.video} poster={review.poster} posterAlt={review.posterAlt} title={review.title} durationLabel={review.durationLabel} />
-              <figcaption className="mt-4 px-1">
+              <figcaption className="mt-4 rounded-[1.25rem] bg-paper px-4 py-3">
                 <p className="font-chunky text-[1.0625rem] leading-snug text-ink">&ldquo;{review.title}&rdquo;</p>
                 <p className="mt-1.5 text-small text-muted">
                   {review.creator ? (review.url ? <a href={review.url} className="font-bold text-ata underline underline-offset-4">{review.creator}</a> : review.creator) : 'Creator review'} · {review.branch} branch

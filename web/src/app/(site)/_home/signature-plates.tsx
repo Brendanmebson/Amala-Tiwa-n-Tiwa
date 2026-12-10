@@ -43,7 +43,7 @@ export const SignaturePlates = async () => {
               <Link href={`/menu#item-${item.id}`} className="group block rounded-panel focus-visible:outline-offset-4">
                 <DishPhoto item={{ ...item, name: plate.title }} sizes="(min-width: 1024px) 18vw, 60vw" className="rounded-[1.5rem] transition-transform duration-300 ease-out-soft group-hover:-translate-y-1" />
                 <div className="mt-5 flex items-baseline justify-between gap-3">
-                  <h3 lang="yo" className="font-chunky text-[1.3125rem] leading-tight text-ink group-hover:text-ata">{plate.title}</h3>
+                  <h3 lang="yo" className="font-chunky text-[1.3125rem] leading-tight text-board-pink group-hover:text-ata">{plate.title}</h3>
                   <Price kobo={item.basePriceKobo} className="shrink-0 text-small text-clay" />
                 </div>
                 <p className="mt-2 text-small leading-relaxed text-muted">{plate.line}</p>

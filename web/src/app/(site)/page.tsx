@@ -1,5 +1,6 @@
 import { site } from '@/content/site'
 import { AboutTeaser } from './_home/about-teaser'
+import { CategoryStrip } from './_home/category-strip'
 import { BranchesPreview } from './_home/branches-preview'
 import { FinalCta } from './_home/final-cta'
 import { Hero } from './_home/hero'
@@ -23,6 +24,7 @@ const HomePage = () => (
   <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <Hero />
+    <CategoryStrip />
     <SignaturePlates />
     <HowToOrder />
     <MenuBoard />

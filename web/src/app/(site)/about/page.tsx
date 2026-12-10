@@ -34,7 +34,7 @@ const AboutPage = () => (
     <section aria-label="Inside our Ikorodu branch" className="mx-auto grid max-w-[78rem] gap-3 px-4 md:grid-cols-12 md:px-8">
       {PHOTOS.map((photo) => (
         <div key={photo.src} data-reveal className={`relative aspect-[16/10] overflow-hidden rounded-panel md:aspect-auto md:h-[26rem] ${photo.span}`}>
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 55vw, 92vw" className="object-cover" />
+          <Image quality={90} src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 55vw, 92vw" className="object-cover" />
         </div>
       ))}
     </section>

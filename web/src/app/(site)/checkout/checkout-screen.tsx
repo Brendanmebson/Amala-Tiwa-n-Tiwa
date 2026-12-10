@@ -10,6 +10,7 @@ import { Choice, FieldShell, Input, Select, Textarea } from '@/components/atoms/
 import { Skeleton } from '@/components/atoms/skeleton'
 import { useCatalog } from '@/components/organisms/catalog-provider'
 import { findBranchIn, isSoldOut } from '@/domain/catalog'
+import { isDemoPricing } from '@/content/menu'
 import { checkoutSchema, type CheckoutInput } from '@/domain/checkout-schema'
 import { useCartSummary } from '@/hooks/use-cart-summary'
 import { cn } from '@/lib/cn'
@@ -79,7 +80,7 @@ export const CheckoutScreen: FC<{ paystackEnabled: boolean }> = ({ paystackEnabl
   const soldOut = lines.some((line) => isSoldOut(catalog, branchSlug, line.itemId))
   const blocked = !branch || !branch.acceptsOnlineOrders || (open !== null && !open.open) || belowMinimum || soldOut
   const payOptions = [
-    paystackEnabled && { value: 'paystack' as const, label: 'Pay now: card, transfer or USSD', aside: 'Paystack' },
+    (paystackEnabled || isDemoPricing) && { value: 'paystack' as const, label: 'Pay now: card, transfer or USSD', aside: 'Paystack' },
     branch?.allowsPayOnDelivery && { value: 'pay_on_delivery' as const, label: fulfilment === 'delivery' ? 'Pay when the food lands' : 'Pay at the counter', aside: 'Cash, POS or transfer' },
   ].filter(Boolean) as { value: CheckoutInput['paymentMethod']; label: string; aside: string }[]
 
@@ -226,7 +227,8 @@ export const CheckoutScreen: FC<{ paystackEnabled: boolean }> = ({ paystackEnabl
                 ))}
               </div>
             )}
-            {!paystackEnabled ? <p className="text-small text-muted">Card and transfer payment is coming soon.</p> : null}
+            {isDemoPricing ? <p className="text-small text-muted">Sample checkout: payments are simulated and no money is taken.</p> : null}
+            {!paystackEnabled && !isDemoPricing ? <p className="text-small text-muted">Card and transfer payment is coming soon.</p> : null}
           </Section>
         </div>
 

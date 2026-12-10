@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Yo } from '@/components/atoms/yo'
+import { isDemoPricing } from '@/content/menu'
 import { getCatalog } from '@/server/catalog'
 import { MenuScreen } from './_components/menu-screen'
 
@@ -17,7 +18,9 @@ const MenuPage = async () => {
       <h1 className="font-condensed text-display text-ink">Our menu</h1>
       <p className="mt-3 max-w-[52ch] text-ink">
         Everything is cooked fresh every day. <Yo className="text-clay">À jẹ pọ́nu lá.</Yo>{' '}
-        {anyPriced ? (
+        {isDemoPricing ? (
+          <span className="text-muted">Sample prices, for preview only. Final prices to be confirmed.</span>
+        ) : anyPriced ? (
           <span className="text-muted">Prices can change. The total you pay is confirmed at checkout.</span>
         ) : (
           <span className="text-muted">Prices are coming soon. Until then, order on WhatsApp and the branch will confirm.</span>

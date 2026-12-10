@@ -36,7 +36,7 @@ export const DishPhoto: FC<DishPhotoProps> = ({ item, sizes, priority = false, c
   <div className={cn('relative aspect-square overflow-hidden rounded-2xl', className)}>
     {item.image ? (
       <div className="absolute inset-0 bg-peach">
-        <Image src={item.image.src} alt={item.image.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]" />
+        <Image quality={90} src={item.image.src} alt={item.image.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.04]" />
       </div>
     ) : (
       <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(145deg,var(--color-peach),var(--color-peach-deep))]">
