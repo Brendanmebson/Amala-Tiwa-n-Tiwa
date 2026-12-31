@@ -20,7 +20,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: { default: 'Àmàlà Tiwa n Tiwa | Korrect Amala & Ogunfe in Lagos', template: '%s | Àmàlà Tiwa n Tiwa' },
   description: 'Korrect amala, gbegiri, ewedu and ogunfe from Àmàlà Tiwa n Tiwa branches across Lagos. Order online from the branch near you.',
-  icons: { icon: '/images/brand/logo.png' },
+  applicationName: 'Àmàlà Tiwa n Tiwa',
+  appleWebApp: { capable: true, title: 'Àmàlà Tiwa', statusBarStyle: 'default' },
+  icons: {
+    icon: [
+      { url: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#FC3E02', width: 'device-width', initialScale: 1 }

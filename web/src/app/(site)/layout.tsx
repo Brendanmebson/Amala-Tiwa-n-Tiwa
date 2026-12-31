@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { FloatingWhatsApp } from '@/components/organisms/floating-whatsapp'
 import { MobileBottomBar } from '@/components/organisms/mobile-bottom-bar'
+import { PwaInstallPrompt } from '@/components/organisms/pwa-install-prompt'
 import { RevealObserver } from '@/components/organisms/reveal'
 import { SiteFooter } from '@/components/organisms/site-footer'
 import { SiteHeader } from '@/components/organisms/site-header'
@@ -15,6 +16,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => (
     <SiteFooter />
     <MobileBottomBar />
     <FloatingWhatsApp />
+    <PwaInstallPrompt />
     <RevealObserver />
   </>
 )

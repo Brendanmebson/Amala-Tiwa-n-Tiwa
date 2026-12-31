@@ -75,6 +75,7 @@ Menu → item sheet (required choices, extras, live total) → cart (edit, remov
 - The order page updates live (server-sent events) as staff move the order.
 - Lost the link? `/track` finds an order from its number and the last 4 phone digits.
 - Every page also has WhatsApp ordering as a backup.
+- On supported browsers, customers can install the site as an app from the home-screen prompt. On iPhone and iPad, use Share → Add to Home Screen.
 
 ## Before launch
 
